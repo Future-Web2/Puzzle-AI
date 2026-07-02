@@ -1,0 +1,17 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "npm install && npm run build"
+
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Environment variables to set in Railway Dashboard:
+#
+# NEXT_PUBLIC_STORAGE_URL       → https://your-storage-service.up.railway.app
+# NEXT_PUBLIC_STORAGE_API_KEY   → your-api-key (if set on storage service)
+#
+# Node version is auto-detected from package.json engines field.
